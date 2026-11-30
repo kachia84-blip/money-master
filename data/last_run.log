@@ -1758,3 +1758,17 @@
 2026-11-29 18:31:04 chunk 2 gemini-3.5-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
 2026-11-29 18:33:56 연결고리 3개
 2026-11-29 18:33:56 21개 추가, 총 600개
+2026-11-30 00:32:00 서버 실행 시작 모델=gemini-flash-latest
+2026-11-30 00:32:15 새 후보 뉴스 6건·에세이 41건, 묶음 3개
+2026-11-30 00:34:28 chunk 0 성공 모델=gemini-flash-latest 5개
+2026-11-30 00:34:30 chunk 1 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-11-30 00:36:09 chunk 1 성공 모델=gemini-3.7-flash 9개
+2026-11-30 00:41:09 chunk 2 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-11-30 00:46:19 chunk 2 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-11-30 00:51:30 chunk 2 gemini-3.7-flash 실패: TimeoutError('The read operation timed out')
+2026-11-30 00:56:40 chunk 2 gemini-3.7-flash 실패: TimeoutError('The read operation timed out')
+2026-11-30 00:57:21 chunk 2 성공 모델=gemini-flash-lite-latest 9개
+2026-11-30 00:57:21 연결고리 gemini-flash-latest 실패: <HTTPError 429: 'Too Many Requests'>
+2026-11-30 00:57:21 연결고리 gemini-3.7-flash 실패: <HTTPError 429: 'Too Many Requests'>
+2026-11-30 00:57:24 연결고리 3개
+2026-11-30 00:57:24 23개 추가, 총 600개
