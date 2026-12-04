@@ -1883,3 +1883,11 @@
 2026-12-04 15:23:21 연결고리 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
 2026-12-04 15:27:25 연결고리 3개
 2026-12-04 15:27:25 18개 추가, 총 600개
+2026-12-04 22:38:36 서버 실행 시작 모델=gemini-flash-latest
+2026-12-04 22:38:48 새 후보 뉴스 29건·에세이 46건, 묶음 3개
+2026-12-04 22:42:57 chunk 0 성공 모델=gemini-flash-latest 13개
+2026-12-04 22:45:36 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-04 22:45:39 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-04 22:48:43 chunk 2 성공 모델=gemini-3.7-flash 9개
+2026-12-04 22:49:59 연결고리 3개
+2026-12-04 22:49:59 31개 추가, 총 600개
