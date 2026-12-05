@@ -1891,3 +1891,11 @@
 2026-12-04 22:48:43 chunk 2 성공 모델=gemini-3.7-flash 9개
 2026-12-04 22:49:59 연결고리 3개
 2026-12-04 22:49:59 31개 추가, 총 600개
+2026-12-05 08:07:26 서버 실행 시작 모델=gemini-flash-latest
+2026-12-05 08:07:38 새 후보 뉴스 21건·에세이 41건, 묶음 3개
+2026-12-05 08:12:38 chunk 0 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-12-05 08:16:16 chunk 0 성공 모델=gemini-flash-latest 12개
+2026-12-05 08:19:37 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-05 08:23:40 chunk 2 성공 모델=gemini-flash-latest 9개
+2026-12-05 08:25:32 연결고리 3개
+2026-12-05 08:25:32 30개 추가, 총 600개
