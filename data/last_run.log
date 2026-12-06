@@ -1908,3 +1908,14 @@
 2026-12-05 18:22:29 chunk 2 성공 모델=gemini-3.7-flash 9개
 2026-12-05 18:23:02 연결고리 3개
 2026-12-05 18:23:02 31개 추가, 총 600개
+2026-12-06 00:19:50 서버 실행 시작 모델=gemini-flash-latest
+2026-12-06 00:20:01 새 후보 뉴스 10건·에세이 40건, 묶음 3개
+2026-12-06 00:20:02 chunk 0 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-06 00:20:04 chunk 0 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-06 00:20:31 chunk 0 gemini-flash-lite-latest 실패: JSONDecodeError('Expecting property name enclosed in double quotes: line 186 column 5 (char 7250)')
+2026-12-06 00:21:05 chunk 0 gemini-flash-lite-latest 실패: JSONDecodeError('Expecting property name enclosed in double quotes: line 81 column 5 (char 3536)')
+2026-12-06 00:23:11 chunk 0 성공 모델=gemini-3.5-flash 9개
+2026-12-06 00:25:21 chunk 1 성공 모델=gemini-flash-latest 10개
+2026-12-06 00:27:01 chunk 2 성공 모델=gemini-flash-latest 9개
+2026-12-06 00:27:28 연결고리 3개
+2026-12-06 00:27:28 28개 추가, 총 600개
