@@ -1999,3 +1999,11 @@
 2026-12-08 19:00:38 chunk 2 성공 모델=gemini-flash-latest 9개
 2026-12-08 19:04:26 연결고리 3개
 2026-12-08 19:04:26 31개 추가, 총 600개
+2026-12-09 05:56:47 서버 실행 시작 모델=gemini-flash-latest
+2026-12-09 05:56:59 새 후보 뉴스 27건·에세이 47건, 묶음 3개
+2026-12-09 05:59:46 chunk 0 성공 모델=gemini-flash-latest 12개
+2026-12-09 06:01:07 chunk 1 gemini-flash-latest 실패: RemoteDisconnected('Remote end closed connection without response')
+2026-12-09 06:04:20 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-09 06:07:34 chunk 2 성공 모델=gemini-flash-latest 10개
+2026-12-09 06:08:57 연결고리 3개
+2026-12-09 06:08:57 31개 추가, 총 600개
