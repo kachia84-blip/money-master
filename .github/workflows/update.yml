@@ -1,7 +1,8 @@
 name: update
 on:
   schedule:
-    - cron: "23 */3 * * *"
+    # (2026-12-13) 3시간마다로 두니 GitHub가 예약을 자주 건너뛰어 10~17시간에 한 번만 돌았다 → 매시간 깨우고, 마지막 갱신이 2시간 반 안이면 그냥 끝낸다
+    - cron: "23 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,10 +15,20 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - name: skip if recent
+        id: age
+        run: |
+          last=$(git log -1 --format=%ct -- data/last_run.log); age=$(( $(date +%s) - ${last:-0} ))
+          echo "마지막 갱신 ${age}초 전"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $age -lt 9000 ]; then echo "skip=1" >> $GITHUB_OUTPUT; fi
       - uses: actions/setup-python@v5
+        if: steps.age.outputs.skip != '1'
         with:
           python-version: "3.12"
       - name: collect and write insights
+        if: steps.age.outputs.skip != '1'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -25,6 +36,7 @@ jobs:
           python cloud_update.py
           cat data/last_run.log || true
       - name: commit
+        if: steps.age.outputs.skip != '1'
         run: |
           git config user.name "money-master-bot"
           git config user.email "bot@users.noreply.github.com"
