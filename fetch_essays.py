@@ -13,13 +13,20 @@ FEEDS = {  # 표시 이름: 피드 주소
     "Noah Smith": "https://www.noahpinion.blog/feed", "Packy McCormick": "https://www.notboring.co/feed", "Humble Dollar": "https://humbledollar.com/feed/",
     "Mr. Money Mustache": "https://www.mrmoneymustache.com/feed/", "Early Retirement Now": "https://earlyretirementnow.com/feed/", "Tim Ferriss": "https://tim.blog/feed/",
     "Bogleheads": "https://www.bogleheads.org/blog/feed/", "Safal Niveshak": "https://www.safalniveshak.com/feed/", "Brad Feld": "https://feld.com/feed",
+    "시장을 보는 눈": "https://rss.blog.naver.com/hong8706.xml",
+    "원스 경제": "https://rss.blog.naver.com/cswcul.xml",
+    "포카라의 실전투자": "https://rss.blog.naver.com/pokara61.xml",
+    "이것 또한 지나가리라": "https://rss.blog.naver.com/tosoha1.xml",
+    "No more bets": "https://rss.blog.naver.com/nomore_bet.xml",
+    "경제의 바람은 어디로 부는가": "https://rss.blog.naver.com/self_economy.xml",
+    "Hodolry": "https://rss.blog.naver.com/hodolry.xml",
     "메르": "https://rss.blog.naver.com/ranto28.xml", "어피티": "https://uppity.co.kr/feed/",
     "Tyler Cowen · Marginal Revolution": "https://marginalrevolution.com/feed", "Astral Codex Ten": "https://www.astralcodexten.com/feed",
     "Kevin Kelly": "https://kk.org/thetechnium/feed/", "Cal Newport": "https://calnewport.com/feed/", "James Clear": "https://jamesclear.com/feed",
     "Dan Koe": "https://letters.thedankoe.com/feed", "Net Interest": "https://www.netinterest.co/feed", "Doomberg": "https://newsletter.doomberg.com/feed",
     "The Diff · Byrne Hobart": "https://www.thediff.co/feed",
 }
-KO = {"메르": 8, "어피티": 5}  # 한국어 필자: 이름 → 피드당 최대 글 수
+KO = {"메르": 8, "어피티": 5, **{k: 5 for k in ("시장을 보는 눈", "원스 경제", "포카라의 실전투자", "이것 또한 지나가리라", "No more bets", "경제의 바람은 어디로 부는가", "Hodolry")}}  # 한국어 필자: 이름 → 피드당 최대 글 수
 DAYS, PER_FEED, TEXT = 120, 6, 1800
 
 def clean(s):
