@@ -59,25 +59,38 @@ def build(c, p):
     if p["category"] == "essay": it["author"] = c["source"]; it["lang"] = c.get("lang", "en")
     return it
 
-THREAD_PROMPT = """아래는 '돈의 달인' 앱의 최근 항목 목록이다(id, 분류, 제목, 한 줄). 오늘은 {today}.
-이 항목들을 가로질러 **개별 기사에는 없는, 항목들을 묶어야만 보이는 통찰** 3개를 찾아라. 각 통찰은 서로 다른 유형이어야 한다: ①공통 패턴(서로 달라 보이는 일이 같은 원리) ②모순·충돌(두 항목이 서로 반대로 말하는 지점) ③앞으로의 예측(여러 신호를 합치면 다음에 일어날 일).
-가능하면 뉴스와 에세이를 섞어 연결하고(예: 정책 뉴스 ↔ 에세이스트의 원리), 한 통찰에 3~4개 항목 id를 쓴다. id는 목록에 있는 것만. 일반론 금지, 구체적으로.
-출력은 JSON 객체 하나만: {{"threads":[{{"kind":"공통 패턴|모순|예측","title":"20자 내외 제목","thesis":"통찰 3~4문장(쉬운 존댓말)","question":"독자가 스스로에게 던질 질문 1개","ids":["id",...]}}]}}
+THREAD_PROMPT = """아래는 '돈의 달인' 앱의 최근 항목들이다(id, 분류, 제목, 핵심, 통찰, 통념 뒤집기, 연결 아이디어). 오늘은 {today}.
+항목들을 가로질러 **개별 기사에는 없고 묶어야만 보이는 깊은 통찰** 3개를 써라. 유형은 각각 다르게: ①공통 패턴(달라 보이는 일들이 같은 원리로 움직임) ②모순·충돌(두 항목이 반대로 말하는 지점, 어느 쪽이 맞는 조건은 무엇인지) ③예측(여러 신호를 합치면 다음에 일어날 일과 그 시점·조건).
+깊이 규칙(매우 중요):
+- 요약 금지. 항목을 나열하지 말고 "왜 그런가"의 작동 원리(인센티브, 시차, 피드백 고리, 심리 편향, 구조적 제약)를 밝혀라.
+- thesis는 5~7문장: 현상 → 숨은 원리 → 항목 간 연결의 근거(항목 이름이나 숫자를 구체적으로 언급) → 이 해석이 틀릴 수 있는 조건.
+- 다른 분야(역사, 생물, 게임, 일상)의 비유를 하나 넣어 원리를 선명하게 하라.
+- action은 독자가 이번 주 안에 할 수 있는 구체적 행동 1개, watch는 이 통찰이 맞는지 확인해 줄 앞으로의 관찰 신호 1개.
+- 뉴스와 에세이를 섞고, 한 통찰에 3~4개 id(목록에 있는 것만).
+{avoid}출력은 JSON 객체 하나만: {{"threads":[{{"kind":"공통 패턴|모순|예측","title":"20자 내외 제목","thesis":"위 규칙의 5~7문장(쉬운 존댓말)","question":"독자가 스스로에게 던질 날카로운 질문 1개","action":"이번 주 행동 1개","watch":"확인할 신호 1개","ids":["id",...]}}]}}
 항목:
 {items}"""
 
 def thread_input(d):
-    pool = [x for x in d["items"]][:60]
-    return pool, json.dumps([{"id": x["id"], "cat": x["category"], "title": x.get("title_ko") or x["title"], "line": x.get("oneliner", "")} for x in pool], ensure_ascii=False)
+    seen, pool = {}, []
+    for x in d["items"]:  # 분류별로 고르게(뉴스가 한쪽으로 쏠리지 않게), 최신순 유지
+        if seen.get(x["category"], 0) < 14: seen[x["category"]] = seen.get(x["category"], 0) + 1; pool.append(x)
+        if len(pool) >= 70: break
+    cut = lambda s, n: (s or "")[:n]
+    return pool, json.dumps([{"id": x["id"], "cat": x["category"], "title": x.get("title_ko") or x["title"], "line": x.get("oneliner", ""),
+                              "insight": cut(x.get("insight"), 160), "twist": cut(x.get("twist"), 120), "connect": cut(x.get("connect"), 120)} for x in pool], ensure_ascii=False)
 
 def make_threads(d, synth):
     pool, blob = thread_input(d)
-    out = synth(THREAD_PROMPT.format(today=TODAY, items=blob))
+    old = [t.get("title", "") for t in (d.get("threads") or {}).get("items", [])]
+    avoid = f"- 직전 연결고리와 겹치지 말 것(주제·원리·결론 모두 새롭게): {old}\n" if old else ""
+    out = synth(THREAD_PROMPT.format(today=TODAY, items=blob, avoid=avoid))
     ok = {x["id"] for x in pool}; res = []
     for t in (out or {}).get("threads", []) if isinstance(out, dict) else []:
         ids = [i for i in t.get("ids", []) if i in ok]
         if len(ids) >= 2 and t.get("title") and t.get("thesis"):
-            res.append({"kind": t.get("kind", ""), "title": t["title"], "thesis": t["thesis"], "question": t.get("question", ""), "ids": ids[:4]})
+            res.append({"kind": t.get("kind", ""), "title": t["title"], "thesis": t["thesis"], "question": t.get("question", ""),
+                        "action": t.get("action", ""), "watch": t.get("watch", ""), "ids": ids[:4]})
     if res: d["threads"] = {"date": TODAY, "items": res[:3]}; log(f"연결고리 {len(res[:3])}개")
     else: log("연결고리 생성 실패(기존 유지)")
 

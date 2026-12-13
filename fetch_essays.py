@@ -13,9 +13,13 @@ FEEDS = {  # 표시 이름: 피드 주소
     "Noah Smith": "https://www.noahpinion.blog/feed", "Packy McCormick": "https://www.notboring.co/feed", "Humble Dollar": "https://humbledollar.com/feed/",
     "Mr. Money Mustache": "https://www.mrmoneymustache.com/feed/", "Early Retirement Now": "https://earlyretirementnow.com/feed/", "Tim Ferriss": "https://tim.blog/feed/",
     "Bogleheads": "https://www.bogleheads.org/blog/feed/", "Safal Niveshak": "https://www.safalniveshak.com/feed/", "Brad Feld": "https://feld.com/feed",
-    "메르": "https://rss.blog.naver.com/ranto28.xml",
+    "메르": "https://rss.blog.naver.com/ranto28.xml", "어피티": "https://uppity.co.kr/feed/",
+    "Tyler Cowen · Marginal Revolution": "https://marginalrevolution.com/feed", "Astral Codex Ten": "https://www.astralcodexten.com/feed",
+    "Kevin Kelly": "https://kk.org/thetechnium/feed/", "Cal Newport": "https://calnewport.com/feed/", "James Clear": "https://jamesclear.com/feed",
+    "Dan Koe": "https://letters.thedankoe.com/feed", "Net Interest": "https://www.netinterest.co/feed", "Doomberg": "https://newsletter.doomberg.com/feed",
+    "The Diff · Byrne Hobart": "https://www.thediff.co/feed",
 }
-KO = {"메르": 8}  # 한국어 필자: 이름 → 피드당 최대 글 수
+KO = {"메르": 8, "어피티": 5}  # 한국어 필자: 이름 → 피드당 최대 글 수
 DAYS, PER_FEED, TEXT = 120, 6, 1800
 
 def clean(s):

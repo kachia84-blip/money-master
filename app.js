@@ -132,6 +132,8 @@ function makeThreads() {
     const sum = el('summary', ''); sum.append(el('span', 'thread-kind', textValue(t.kind) || '연결'), document.createTextNode(textValue(t.title)));
     d.append(sum, el('p', 'thread-thesis', textValue(t.thesis)));
     if (textValue(t.question)) d.append(el('p', 'thread-q', '❓ ' + textValue(t.question)));
+    if (textValue(t.action)) d.append(el('p', 'thread-q', '✅ 이번 주 행동: ' + textValue(t.action)));
+    if (textValue(t.watch)) d.append(el('p', 'thread-q', '🔭 확인할 신호: ' + textValue(t.watch)));
     const list = el('div', 'thread-items');
     (t.ids || []).map((id) => items.find((x) => x.id === id)).filter(Boolean).forEach((item) => {
       const b = el('button', 'thread-item', displayTitle(item)); b.type = 'button'; b.addEventListener('click', () => openDetail(item, b)); list.append(b);
