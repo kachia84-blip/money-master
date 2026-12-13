@@ -1,5 +1,5 @@
 """유명 돈 블로거 에세이 수집(RSS/Atom) → data/essay_candidates.json. 원문 URL·날짜·본문 발췌는 피드 값 그대로."""
-import json, re, sys, datetime, html, urllib.request
+import json, re, sys, time, datetime, html, urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -32,6 +32,18 @@ DAYS, PER_FEED, TEXT = 120, 6, 1800
 def clean(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
+def naver_full(url, limit=2500):
+    """네이버 블로그 글의 원문 본문(공개 페이지). 실패하면 빈 문자열 → 피드 발췌를 그대로 쓴다."""
+    m = re.match(r"https://blog\.naver\.com/([^/]+)/(\d+)", url)
+    if not m: return ""
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(f"https://blog.naver.com/PostView.naver?blogId={m[1]}&logNo={m[2]}", headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode("utf-8", "ignore")
+        b = re.search(r'<div class="se-main-container">(.*?)(?:<div class="(?:se-viewer|__se_module_data|post_footer)|$)', h, re.S)
+        t = clean(re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", b.group(1) if b else "", flags=re.S))
+        return t[:limit] if len(t) > 300 else ""
+    except Exception:
+        return ""
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc); out = []
     for name, url in FEEDS.items():
@@ -55,8 +67,10 @@ def main():
             if re.search(r"(reads|links|podcast|weekly|roundup|newsletter)|sponsor", t.get("title", ""), re.I): continue
             if (now - dt).days > DAYS or not t.get("link") or not t.get("title") or n >= KO.get(name, PER_FEED) or len(clean(body)) < 200: continue
             n += 1
+            full = naver_full(t["link"].strip()) if name in KO and "naver.com" in t["link"] else ""
+            if full: body = full; time.sleep(0.3)
             out.append({"title": clean(t["title"]), "url": t["link"].strip().split("?")[0], "date": dt.date().isoformat(), "source": name,
-                        "snippet": clean(body)[:TEXT], "image": img.group(1) if img else "", "hint": "essay", "lang": "ko" if name in KO else "en"})
+                        "snippet": clean(body)[:max(TEXT, 2500) if full else TEXT], "image": img.group(1) if img else "", "hint": "essay", "lang": "ko" if name in KO else "en"})
     out.sort(key=lambda x: x["date"], reverse=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(out), "건 에세이 후보")
