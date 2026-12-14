@@ -37,17 +37,25 @@ def api_pick(n, chunk):
                 du.log(f"chunk {n} {model} 실패: {repr(e)[:150]}"); time.sleep(10)
     return []
 
-def api_synth(prompt):
+def api_synth(prompt, valid=None):
+    # (2026-12-14) 503·429는 잠깐 뒤 다시 되는 경우가 많다 → 같은 모델을 한 번 더. 형식이 틀린 답(ids 없음 등)도 다음 모델로 넘긴다
     for model in MODELS:
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.7}}).encode()
-        try:
-            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
-                                         {"Content-Type": "application/json", "x-goog-api-key": KEY})
-            r = json.load(urllib.request.urlopen(req, timeout=300))
-            text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
-            return json.loads(text[text.index("{"): text.rindex("}") + 1])
-        except Exception as e:
-            du.log(f"연결고리 {model} 실패: {repr(e)[:120]}")
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", body,
+                                             {"Content-Type": "application/json", "x-goog-api-key": KEY})
+                r = json.load(urllib.request.urlopen(req, timeout=300))
+                text = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
+                out = json.loads(text[text.index("{"): text.rindex("}") + 1])
+                if valid is None or valid(out): return out
+                du.log(f"연결고리 {model} 형식 불량(쓸 수 있는 항목 없음)"); break
+            except urllib.error.HTTPError as e:
+                du.log(f"연결고리 {model} 실패: HTTP {e.code}")
+                if e.code in (429, 503) and attempt == 0: time.sleep(40); continue
+                break
+            except Exception as e:
+                du.log(f"연결고리 {model} 실패: {repr(e)[:120]}"); break
     return None
 
 if __name__ == "__main__":

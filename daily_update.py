@@ -84,8 +84,12 @@ def make_threads(d, synth):
     pool, blob = thread_input(d)
     old = [t.get("title", "") for t in (d.get("threads") or {}).get("items", [])]
     avoid = f"- 직전 연결고리와 겹치지 말 것(주제·원리·결론 모두 새롭게): {old}\n" if old else ""
-    out = synth(THREAD_PROMPT.format(today=TODAY, items=blob, avoid=avoid))
-    ok = {x["id"] for x in pool}; res = []
+    ok = {x["id"] for x in pool}
+    # (2026-12-14) 목록에 있는 id 2개 이상인 통찰이 하나라도 있어야 쓸 수 있는 답 → 아니면 synth가 다음 모델로 넘긴다
+    valid = lambda o: isinstance(o, dict) and any(len([i for i in t.get("ids", []) if i in ok]) >= 2 and t.get("title") and t.get("thesis")
+                                                  for t in o.get("threads", []) if isinstance(t, dict))
+    out = synth(THREAD_PROMPT.format(today=TODAY, items=blob, avoid=avoid), valid)
+    res = []
     for t in (out or {}).get("threads", []) if isinstance(out, dict) else []:
         ids = [i for i in t.get("ids", []) if i in ok]
         if len(ids) >= 2 and t.get("title") and t.get("thesis"):
