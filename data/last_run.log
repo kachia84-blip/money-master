@@ -2126,3 +2126,29 @@
 2026-12-14 11:07:13 연결고리 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
 2026-12-14 11:09:46 연결고리 3개
 2026-12-14 11:09:46 32개 추가, 총 600개
+2026-12-15 02:43:26 서버 실행 시작 모델=gemini-flash-latest
+2026-12-15 02:44:27 새 후보 뉴스 16건·에세이 84건, 묶음 5개
+2026-12-15 02:44:28 chunk 0 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:44:53 chunk 0 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:49:27 chunk 0 성공 모델=gemini-3.7-flash 12개
+2026-12-15 02:49:27 chunk 1 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:49:53 chunk 1 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:50:19 chunk 1 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:50:44 chunk 1 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:51:15 chunk 1 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 02:51:44 chunk 1 gemini-3.5-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 02:51:59 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 02:52:00 chunk 2 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:52:25 chunk 2 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:53:03 chunk 2 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 02:55:53 chunk 2 성공 모델=gemini-3.5-flash 9개
+2026-12-15 02:58:08 chunk 3 성공 모델=gemini-flash-latest 10개
+2026-12-15 02:58:09 chunk 4 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 02:58:34 chunk 4 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-15 03:00:43 chunk 4 성공 모델=gemini-3.7-flash 9개
+2026-12-15 03:00:43 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-15 03:01:24 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-15 03:01:24 연결고리 gemini-3.7-flash 실패: HTTP 429
+2026-12-15 03:02:05 연결고리 gemini-3.7-flash 실패: HTTP 429
+2026-12-15 03:02:16 연결고리 3개
+2026-12-15 03:02:16 40개 추가, 총 600개
