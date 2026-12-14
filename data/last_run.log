@@ -2094,3 +2094,16 @@
 2026-12-13 23:05:35 chunk 4 성공 모델=gemini-flash-latest 9개
 2026-12-13 23:06:33 연결고리 3개
 2026-12-13 23:06:33 38개 추가, 총 600개
+2026-12-14 14:43:28 서버 실행 시작 모델=gemini-flash-latest
+2026-12-14 14:44:42 새 후보 뉴스 18건·에세이 90건, 묶음 5개
+2026-12-14 14:47:00 chunk 0 성공 모델=gemini-flash-latest 12개
+2026-12-14 14:48:41 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-14 14:48:42 chunk 2 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-14 14:49:07 chunk 2 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-14 14:50:43 chunk 2 성공 모델=gemini-3.7-flash 9개
+2026-12-14 14:52:13 chunk 3 성공 모델=gemini-flash-latest 9개
+2026-12-14 14:53:32 chunk 4 성공 모델=gemini-flash-latest 9개
+2026-12-14 14:53:37 연결고리 gemini-flash-latest 실패: <HTTPError 503: 'Service Unavailable'>
+2026-12-14 14:53:38 연결고리 gemini-3.7-flash 실패: <HTTPError 429: 'Too Many Requests'>
+2026-12-14 14:53:46 연결고리 생성 실패(기존 유지)
+2026-12-14 14:53:46 48개 추가, 총 600개
