@@ -2107,3 +2107,22 @@
 2026-12-14 14:53:38 연결고리 gemini-3.7-flash 실패: <HTTPError 429: 'Too Many Requests'>
 2026-12-14 14:53:46 연결고리 생성 실패(기존 유지)
 2026-12-14 14:53:46 48개 추가, 총 600개
+2026-12-14 10:52:12 서버 실행 시작 모델=gemini-flash-latest
+2026-12-14 10:53:08 새 후보 뉴스 19건·에세이 79건, 묶음 5개
+2026-12-14 10:56:39 chunk 0 성공 모델=gemini-flash-latest 12개
+2026-12-14 10:56:40 chunk 1 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:56:41 chunk 1 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:57:13 chunk 1 성공 모델=gemini-flash-lite-latest 9개
+2026-12-14 10:57:14 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:57:15 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:57:45 chunk 2 gemini-flash-lite-latest 실패: JSONDecodeError('Expecting property name enclosed in double quotes: line 281 column 5 (char 13437)')
+2026-12-14 10:58:07 chunk 2 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:58:17 chunk 2 gemini-3.5-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:58:19 chunk 3 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:58:20 chunk 3 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-14 10:58:50 chunk 3 gemini-flash-lite-latest 실패: JSONDecodeError('Expecting property name enclosed in double quotes: line 281 column 5 (char 14338)')
+2026-12-14 10:59:27 chunk 3 성공 모델=gemini-flash-lite-latest 9개
+2026-12-14 11:02:13 chunk 4 성공 모델=gemini-flash-latest 2개
+2026-12-14 11:07:13 연결고리 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-12-14 11:09:46 연결고리 3개
+2026-12-14 11:09:46 32개 추가, 총 600개
