@@ -2221,3 +2221,33 @@
 2026-12-15 16:57:36 연결고리 gemini-3.7-flash 실패: HTTP 429
 2026-12-15 16:57:44 연결고리 3개
 2026-12-15 16:57:45 48개 추가, 총 600개
+2026-12-15 23:43:29 서버 실행 시작 모델=gemini-flash-latest
+2026-12-15 23:44:38 새 후보 뉴스 11건·에세이 81건, 묶음 5개
+2026-12-15 23:44:44 chunk 0 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:44:49 chunk 0 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:44:53 chunk 0 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:47:03 chunk 0 성공 모델=gemini-3.5-flash 6개
+2026-12-15 23:47:06 chunk 1 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:47:09 chunk 1 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:47:45 chunk 1 성공 모델=gemini-flash-lite-latest 9개
+2026-12-15 23:47:47 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:52:48 chunk 2 gemini-3.7-flash 실패: TimeoutError('The read operation timed out')
+2026-12-15 23:53:03 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:53:18 chunk 2 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:55:27 chunk 2 gemini-3.5-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:57:24 chunk 3 성공 모델=gemini-flash-latest 10개
+2026-12-15 23:57:26 chunk 4 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:57:27 chunk 4 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-15 23:57:39 chunk 4 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-16 00:02:39 chunk 4 gemini-3.5-flash 실패: TimeoutError('The read operation timed out')
+2026-12-16 00:03:21 chunk 4 gemini-3.5-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-16 00:03:23 연결고리 gemini-flash-latest 실패: HTTP 503
+2026-12-16 00:04:07 연결고리 gemini-flash-latest 실패: HTTP 503
+2026-12-16 00:04:10 연결고리 gemini-3.7-flash 실패: HTTP 503
+2026-12-16 00:04:58 연결고리 gemini-3.7-flash 실패: HTTP 503
+2026-12-16 00:05:46 연결고리 gemini-flash-lite-latest 실패: HTTP 503
+2026-12-16 00:06:30 연결고리 gemini-flash-lite-latest 실패: HTTP 503
+2026-12-16 00:06:32 연결고리 gemini-3.5-flash 실패: HTTP 503
+2026-12-16 00:12:13 연결고리 gemini-3.5-flash 실패: TimeoutError('The read operation timed out')
+2026-12-16 00:12:13 연결고리 생성 실패(기존 유지)
+2026-12-16 00:12:13 25개 추가, 총 600개
