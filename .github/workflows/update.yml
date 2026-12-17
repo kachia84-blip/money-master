@@ -43,5 +43,6 @@ jobs:
           git add data/insights.json data/last_run.log
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "auto update $(date -u +%F-%H)"
-          git pull --rebase -q origin main || true
+          # 12-18: PC 대신 갱신과 겹쳐 충돌하면 이번 회차는 버린다(먼저 올라간 쪽을 따름)
+          git pull --rebase -q origin main || { git rebase --abort; echo "PC가 먼저 갱신해 이번 회차는 건너뜀"; exit 0; }
           git push origin main
