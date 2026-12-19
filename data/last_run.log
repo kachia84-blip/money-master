@@ -2534,3 +2534,12 @@
 2026-12-19 14:33:24 chunk 3 성공 모델=gemini-flash-latest 9개
 2026-12-19 14:35:06 연결고리 3개
 2026-12-19 14:35:06 29개 추가, 총 600개
+2026-12-19 18:39:23 서버 실행 시작 모델=gemini-flash-latest
+2026-12-19 18:40:24 새 후보 뉴스 5건·에세이 72건, 묶음 4개
+2026-12-19 18:42:00 chunk 0 성공 모델=gemini-flash-latest 3개
+2026-12-19 18:44:51 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-19 18:44:53 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-19 18:47:21 chunk 2 성공 모델=gemini-3.7-flash 9개
+2026-12-19 18:49:12 chunk 3 성공 모델=gemini-flash-latest 9개
+2026-12-19 18:50:41 연결고리 3개
+2026-12-19 18:50:42 30개 추가, 총 600개
