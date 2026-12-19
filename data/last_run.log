@@ -2543,3 +2543,20 @@
 2026-12-19 18:49:12 chunk 3 성공 모델=gemini-flash-latest 9개
 2026-12-19 18:50:41 연결고리 3개
 2026-12-19 18:50:42 30개 추가, 총 600개
+2026-12-19 22:21:32 서버 실행 시작 모델=gemini-flash-latest
+2026-12-19 22:22:23 새 후보 뉴스 13건·에세이 70건, 묶음 4개
+2026-12-19 22:27:23 chunk 0 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-12-19 22:32:18 chunk 0 성공 모델=gemini-flash-latest 12개
+2026-12-19 22:32:20 chunk 1 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-19 22:34:38 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-19 22:36:37 chunk 2 성공 모델=gemini-flash-latest 9개
+2026-12-19 22:36:37 chunk 3 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-19 22:37:02 chunk 3 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-19 22:37:27 chunk 3 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-19 22:37:52 chunk 3 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-19 22:38:50 chunk 3 성공 모델=gemini-flash-lite-latest 9개
+2026-12-19 22:38:50 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-19 22:39:30 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-19 22:39:30 연결고리 gemini-3.7-flash 실패: HTTP 429
+2026-12-19 22:41:52 연결고리 3개
+2026-12-19 22:41:52 39개 추가, 총 600개
