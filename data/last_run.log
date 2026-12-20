@@ -2629,3 +2629,17 @@
 2026-12-20 22:15:20 연결고리 gemini-flash-lite-latest 형식 불량(쓸 수 있는 항목 없음)
 2026-12-20 22:16:30 연결고리 3개
 2026-12-20 22:16:30 33개 추가, 총 600개
+2026-12-20 18:39:00 서버 실행 시작 모델=gemini-flash-latest
+2026-12-20 18:40:01 새 후보 뉴스 11건·에세이 72건, 묶음 4개
+2026-12-20 18:41:40 chunk 0 성공 모델=gemini-flash-latest 9개
+2026-12-20 18:41:41 chunk 1 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:41:44 chunk 1 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:42:18 chunk 1 성공 모델=gemini-flash-lite-latest 9개
+2026-12-20 18:42:18 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:42:18 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:42:47 chunk 2 성공 모델=gemini-flash-lite-latest 8개
+2026-12-20 18:42:48 chunk 3 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:42:49 chunk 3 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-20 18:43:24 chunk 3 성공 모델=gemini-flash-lite-latest 9개
+2026-12-20 18:45:18 연결고리 3개
+2026-12-20 18:45:18 35개 추가, 총 600개
