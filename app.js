@@ -31,10 +31,21 @@ function safeURL(value) {
     return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
   } catch { return null; }
 }
+// 해설 본문에 섞여 나온 내부 기사 번호 "(d6aa1c654a9d)"는 지운다.
+const ID_REF = /\s*[([]\s*(?:id\s*:?\s*)?[0-9a-f]{12}(?:\s*[,·/]\s*(?:id\s*:?\s*)?[0-9a-f]{12})*\s*[)\]]/g;
 function textValue(value) {
-  if (typeof value === 'string' || typeof value === 'number') return String(value).trim();
+  if (typeof value === 'string' || typeof value === 'number') return String(value).replace(ID_REF, '').trim();
   if (Array.isArray(value)) return value.map(textValue).filter(Boolean).join('\n');
   return '';
+}
+// 긴 글은 두 문장씩 끊어 문단으로 나눈다.
+function paragraphs(value) {
+  return textValue(value).split(/\n+/).flatMap((block) => {
+    const sentences = block.split(/(?<=[가-힣)'"’”][.?!]['"’”]?)\s+/).filter(Boolean), out = [];
+    if (sentences.length <= 3) return sentences.length ? [sentences.join(' ')] : [];
+    for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(' '));
+    return out;
+  });
 }
 function categoryName(item) { return CATEGORIES[item.category] || '돈 이야기'; }
 function sourceName(item) {
@@ -43,10 +54,6 @@ function sourceName(item) {
 function authorName(item) { return textValue(item.author) || '필자 미상'; }
 function essayByline(item) { const a = authorName(item), s = sourceName(item); return s && !a.includes(s) && !s.includes(a) ? `${a} · ${s}` : a; }
 function displayTitle(item) { return item.category === 'essay' ? textValue(item.title_ko) || item.title : item.title; }
-function authorInitials(item) {
-  const words = authorName(item).split(/\s+/);
-  return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : Array.from(words[0]).slice(0, 2).join('')).toLocaleUpperCase();
-}
 function dateObject(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
   const date = new Date(`${value}T00:00:00`);
@@ -61,6 +68,13 @@ function dateLabel(value) {
   if (date.getTime() === yesterday.getTime()) return '어제';
   return `${date.getFullYear() === today.getFullYear() ? '' : `${date.getFullYear()}년 `}${date.getMonth() + 1}월 ${date.getDate()}일`;
 }
+function dividerLabel(value) {
+  const date = dateObject(value), label = dateLabel(value);
+  if (!date) return label;
+  const day = `${date.getMonth() + 1}월 ${date.getDate()}일`, week = date.toLocaleDateString('ko-KR', { weekday: 'long' });
+  return label === '오늘' || label === '어제' ? `${label}, ${day} ${week}` : `${label} ${week}`;
+}
+function starIcon() { return $('saved-toggle').querySelector('.star').cloneNode(true); }
 function syncSaved() {
   $('saved-badge').textContent = String(saved.size);
   $('saved-badge').hidden = saved.size === 0;
@@ -68,13 +82,11 @@ function syncSaved() {
   $('saved-toggle').setAttribute('aria-label', `저장 ${saved.size}개, ${savedOnly ? '전체 기사 보기' : '저장한 기사만 보기'}`);
   document.querySelectorAll('[data-save]').forEach((button) => {
     const active = saved.has(button.dataset.save);
-    button.textContent = active ? '★' : '☆';
     button.setAttribute('aria-pressed', String(active));
     button.setAttribute('aria-label', `${active ? '저장 해제' : '기사 저장'}: ${button.dataset.title}`);
   });
   if (currentItem) {
     const active = saved.has(currentItem.id);
-    $('detail-save').textContent = active ? '★' : '☆';
     $('detail-save').setAttribute('aria-pressed', String(active));
     $('detail-save').setAttribute('aria-label', active ? '기사 저장 해제' : '기사 저장');
   }
@@ -90,35 +102,25 @@ function makeRow(item) {
   const essay = item.category === 'essay';
   const title = displayTitle(item);
   const imageURL = safeURL(item.image);
-  const row = el('article', `feed-row${imageURL ? ' has-image' : ''}${essay ? ' essay-row' : ''}`);
+  const row = el('article', `feed-row${imageURL ? ' has-image' : ''}`);
   const open = el('button', 'article-open'); open.type = 'button';
   open.setAttribute('aria-label', `${title}, 상세 보기`);
-  const meta = el('span', 'article-meta');
-  meta.append(el('span', 'article-source', essay ? essayByline(item) : sourceName(item)), el('span', '', '·'), el('span', '', dateLabel(item.date)), el('span', '', '·'), el('span', 'category-label', categoryName(item)));
-  open.append(meta, el('h3', 'article-title', title));
-  if (essay) open.append(el('span', 'article-original-title', item.title));
-  if (textValue(item.oneliner)) {
-    const line = el('span', 'article-oneliner');
-    line.append(el('b', '', essay ? '핵심 주장' : '돈 인사이트'), document.createTextNode(essay ? `“${textValue(item.oneliner)}”` : textValue(item.oneliner)));
-    open.append(line);
-  }
+  open.append(el('h3', 'article-title', title));
+  if (textValue(item.oneliner)) open.append(el('span', 'article-oneliner', textValue(item.oneliner)));
   open.addEventListener('click', () => openDetail(item, open));
-  const side = el('div', 'row-side');
-  const avatar = () => {
-    const button = el('button', 'author-avatar', authorInitials(item)); button.type = 'button';
-    button.setAttribute('aria-label', `${authorName(item)}, ${title}, 상세 보기`);
-    button.addEventListener('click', () => openDetail(item, button)); return button;
-  };
+  row.append(open);
   if (imageURL) {
     const thumbButton = el('button', 'thumbnail-button'); thumbButton.type = 'button';
     thumbButton.setAttribute('aria-label', `${title}, 상세 보기`);
     const img = el('img', 'thumbnail'); img.src = imageURL; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-    img.addEventListener('error', () => { if (essay) thumbButton.replaceWith(avatar()); else thumbButton.remove(); row.classList.remove('has-image'); }, { once: true });
-    thumbButton.append(img); thumbButton.addEventListener('click', () => openDetail(item, thumbButton)); side.append(thumbButton);
-  } else if (essay) side.append(avatar());
-  const star = el('button', 'save-button'); star.type = 'button'; star.dataset.save = item.id; star.dataset.title = title;
-  star.addEventListener('click', () => toggleSave(item)); side.append(star);
-  row.append(open, side);
+    img.addEventListener('error', () => { thumbButton.remove(); row.classList.remove('has-image'); }, { once: true });
+    thumbButton.append(img); thumbButton.addEventListener('click', () => openDetail(item, thumbButton)); row.append(thumbButton);
+  }
+  const foot = el('div', 'row-foot');
+  const star = el('button', 'save-button'); star.type = 'button'; star.dataset.save = item.id; star.dataset.title = title; star.append(starIcon());
+  star.addEventListener('click', () => toggleSave(item));
+  foot.append(el('span', 'article-meta', [essay ? essayByline(item) : sourceName(item), category === 'all' ? categoryName(item) : ''].filter(Boolean).join(' · ')), star);
+  row.append(foot);
   row.addEventListener('click', (event) => {
     if (!event.target.closest('button')) openDetail(item, open);
   });
@@ -126,19 +128,19 @@ function makeRow(item) {
 }
 function makeThreads() {
   const box = el('section', 'threads');
-  box.append(el('h2', 'threads-title', '오늘의 연결고리'), el('p', 'threads-sub', '기사 하나로는 안 보이고, 묶어야 보이는 것'));
-  threads.forEach((t, i) => {
-    const d = el('details', 'thread'); if (i === 0) d.open = true;
-    const sum = el('summary', ''); sum.append(el('span', 'thread-kind', textValue(t.kind) || '연결'), document.createTextNode(textValue(t.title)));
-    d.append(sum, el('p', 'thread-thesis', textValue(t.thesis)));
-    if (textValue(t.question)) d.append(el('p', 'thread-q', '❓ ' + textValue(t.question)));
-    if (textValue(t.action)) d.append(el('p', 'thread-q', '✅ 이번 주 행동: ' + textValue(t.action)));
-    if (textValue(t.watch)) d.append(el('p', 'thread-q', '🔭 확인할 신호: ' + textValue(t.watch)));
-    const list = el('div', 'thread-items');
-    (t.ids || []).map((id) => items.find((x) => x.id === id)).filter(Boolean).forEach((item) => {
-      const b = el('button', 'thread-item', displayTitle(item)); b.type = 'button'; b.addEventListener('click', () => openDetail(item, b)); list.append(b);
+  box.append(el('h2', 'threads-title', '묶어 읽기'));
+  threads.forEach((t) => {
+    const d = el('details', 'thread'), body = el('div', 'thread-body');
+    paragraphs(t.thesis).forEach((text) => body.append(el('p', '', text)));
+    [['생각해 볼 점', t.question], ['이번 주에 해 볼 일', t.action], ['지켜볼 것', t.watch]].forEach(([name, value]) => {
+      if (textValue(value)) body.append(el('h3', '', name), el('p', '', textValue(value)));
     });
-    d.append(list); box.append(d);
+    const related = (t.ids || []).map((id) => items.find((x) => x.id === id)).filter(Boolean);
+    if (related.length) body.append(el('h3', '', '관련 기사'));
+    related.forEach((item) => {
+      const b = el('button', 'thread-item', displayTitle(item)); b.type = 'button'; b.addEventListener('click', () => openDetail(item, b)); body.append(b);
+    });
+    d.append(el('summary', '', textValue(t.title)), body); box.append(d);
   });
   return box;
 }
@@ -150,17 +152,18 @@ function renderFeed() {
     && (!savedOnly || saved.has(item.id))
     && (!query || [item.title, item.title_ko, item.author, item.oneliner, item.summary].map(textValue).join(' ').toLocaleLowerCase('ko').includes(query)));
   $('feed-label').textContent = `${savedOnly ? '저장한 기사' : '전체 기사'}${category !== 'all' ? ` · ${CATEGORIES[category]}` : ''}${query ? ' · 검색 결과' : ''}`;
-  $('count').textContent = `${visible.length}개 · 최신순`;
+  $('count').textContent = `${visible.length}개`;
+  $('feed-summary').hidden = !savedOnly && !query;
   const fragment = document.createDocumentFragment();
   if (category === 'all' && !query && !savedOnly && threads.length) fragment.append(makeThreads());
   let lastDate = null;
   visible.forEach((item) => {
-    if (item.date !== lastDate) { fragment.append(el('h2', 'date-divider', dateLabel(item.date))); lastDate = item.date; }
+    if (item.date !== lastDate) { fragment.append(el('h2', 'date-divider', dividerLabel(item.date))); lastDate = item.date; }
     fragment.append(makeRow(item));
   });
   if (!visible.length) {
     const empty = el('div', 'empty');
-    empty.append(el('p', '', savedOnly ? '저장한 기사가 없습니다.' : '표시할 기사가 없습니다.'), el('p', '', savedOnly ? '기사 옆 ☆을 눌러 나중에 읽어보세요.' : '검색어나 카테고리를 바꿔보세요.'));
+    empty.append(el('p', '', savedOnly ? '저장한 기사가 없습니다.' : '표시할 기사가 없습니다.'), el('p', '', savedOnly ? '기사 아래 별표를 누르면 여기에 모입니다.' : '검색어나 카테고리를 바꿔보세요.'));
     if (category !== 'all' || query || savedOnly) {
       const reset = el('button', '', '전체 기사 보기'); reset.type = 'button';
       reset.addEventListener('click', () => { category = 'all'; authorFilter = ''; savedOnly = false; $('query').value = ''; syncChips(); renderFeed(); }); empty.append(reset);
@@ -219,7 +222,7 @@ Object.entries(CATEGORIES).forEach(([key, label]) => {
 })();
 function section(title, value, className = '') {
   const text = textValue(value); if (!text) return null;
-  const block = el('section', `detail-section ${className}`); block.append(el('h2', '', title), el('p', '', text)); return block;
+  const block = el('section', `detail-section ${className}`); if (title) block.append(el('h2', '', title)); paragraphs(value).forEach((part) => block.append(el('p', '', part))); return block;
 }
 function externalLink(label, url, className = '') {
   const href = safeURL(url); if (!href) return null;
@@ -228,51 +231,52 @@ function externalLink(label, url, className = '') {
 function populateDetail(item) {
   const essay = item.category === 'essay';
   const content = $('detail-content'); content.replaceChildren();
-  content.append(el('div', 'detail-kicker', categoryName(item)));
   const title = el('h1', '', displayTitle(item)); title.id = 'detail-title'; content.append(title);
-  if (essay) content.append(el('p', 'detail-original-title', item.title));
-  content.append(el('p', 'detail-meta', `${essay ? essayByline(item) : sourceName(item)} · ${item.date || '날짜 미상'}`));
-  const original = externalLink(essay ? (item.lang === 'ko' ? '원문 읽기' : '원문 읽기 (영어)') : '원문 기사 보기 ↗', item.url, 'primary-button'); if (original) content.append(original);
+  if (essay && textValue(item.title) !== displayTitle(item)) content.append(el('p', 'detail-original-title', item.title));
+  content.append(el('p', 'detail-meta', `${essay ? essayByline(item) : sourceName(item)} · ${dateLabel(item.date)}`));
+  if (textValue(item.oneliner)) content.append(el('p', 'detail-lead', textValue(item.oneliner)));
   const appendSection = (name, value, className) => { const block = section(name, value, className); if (block) content.append(block); };
-  appendSection(essay ? '핵심 주장' : '한 줄 인사이트', item.oneliner, 'insight-section');
-  appendSection('무슨 일인가', item.summary);
-  if (essay) {
-    const ideas = (Array.isArray(item.facts) ? item.facts : [item.facts]).map((fact) => {
-      if (!fact) return '';
-      return textValue(fact) || [textValue(fact.label), textValue(fact.value)].filter(Boolean).join(': ');
-    }).filter(Boolean);
-    if (ideas.length) {
-      const block = el('section', 'detail-section'); block.append(el('h2', '', '핵심 아이디어'));
-      const list = el('ol', 'ideas-list'); ideas.forEach((idea) => list.append(el('li', '', idea)));
-      block.append(list); content.append(block);
-    }
-  } else if (Array.isArray(item.facts) && item.facts.some((fact) => fact && (textValue(fact.label) || textValue(fact.value)))) {
-    const block = el('section', 'detail-section'); block.append(el('h2', '', '핵심 숫자'));
-    const table = el('table', 'facts-table'); const body = el('tbody');
-    item.facts.forEach((fact) => {
-      if (!fact || (!textValue(fact.label) && !textValue(fact.value))) return;
-      const row = el('tr'); const label = el('th', '', textValue(fact.label)); label.scope = 'row';
-      row.append(label, el('td', '', textValue(fact.value))); body.append(row);
-    }); table.append(body); block.append(table); content.append(block);
-  }
-  appendSection(essay ? '이런 분께 도움이 돼요' : '나에게 해당되나', item.who);
-  appendSection(essay ? '필자·원문' : '언제', essay ? item.when || essayByline(item) : item.when);
-  const steps = Array.isArray(item.steps) ? item.steps.map(textValue).filter(Boolean) : [];
-  if (steps.length) {
-    const block = el('section', 'detail-section steps-section'); block.append(el('h2', '', essay ? '곱씹어 볼 질문·행동' : '이렇게 하세요'));
-    const list = el('ol', 'steps-list'); steps.forEach((step) => list.append(el('li', '', step.replace(/^\s*\d+\s*(?:단계\s*[:：.]|[.)])\s*/, ''))));
+  const listSection = (name, className, values) => {
+    if (!values.length) return;
+    const block = el('section', 'detail-section'); block.append(el('h2', '', name));
+    const list = el('ol', className); values.forEach((value) => list.append(el('li', '', value)));
     block.append(list); content.append(block);
-  } else appendSection(essay ? '곱씹어 볼 질문·행동' : '이렇게 하세요', essay ? item.steps || item.apply : item.apply, 'steps-section');
-  appendSection(essay ? '글 속 대표 사례' : '숫자 예시', item.example, 'example-section');
-  appendSection('통념 뒤집기', item.twist, 'twist-section');
-  appendSection('한 차원 높은 시각', item.insight);
-  appendSection('다른 분야와 연결', item.connect);
-  appendSection(essay ? '내 상황에 적용하면' : '두 사람에게 적용하면', item.scenario, 'example-section');
-  appendSection(essay ? '읽을 때 주의' : '주의', item.caution, 'caution-section');
+  };
+  const steps = (Array.isArray(item.steps) ? item.steps : [item.steps || item.apply]).map(textValue).filter(Boolean)
+    .map((step) => step.replace(/^\s*\d+\s*(?:단계\s*[:：.]|[.)])\s*/, ''));
+  appendSection('', item.summary);
+  if (essay) {
+    listSection('글의 요점', 'ideas-list', (Array.isArray(item.facts) ? item.facts : [item.facts])
+      .map((fact) => (fact ? textValue(fact) || textValue(fact.value) || textValue(fact.label) : '')).filter(Boolean));
+    appendSection('글에 나온 사례', item.example);
+    appendSection('해설', item.insight);
+    listSection('생각해 볼 점', 'steps-list', steps);
+    appendSection('필자', item.when);
+  } else {
+    if (Array.isArray(item.facts) && item.facts.some((fact) => fact && (textValue(fact.label) || textValue(fact.value)))) {
+      const block = el('section', 'detail-section'); block.append(el('h2', '', '주요 수치와 조건'));
+      const table = el('table', 'facts-table'); const body = el('tbody');
+      item.facts.forEach((fact) => {
+        if (!fact || (!textValue(fact.label) && !textValue(fact.value))) return;
+        const row = el('tr'); const label = el('th', '', textValue(fact.label)); label.scope = 'row';
+        row.append(label, el('td', '', textValue(fact.value))); body.append(row);
+      }); table.append(body); block.append(table); content.append(block);
+    }
+    appendSection('누구에게 해당되나', item.who);
+    appendSection('언제', item.when);
+    listSection('할 일', 'steps-list', steps);
+    appendSection('계산해 보면', item.example);
+    appendSection('해설', item.insight);
+  }
+  appendSection('주의할 점', item.caution);
+  const extra = [['흔한 오해', item.twist], ['함께 볼 이야기', item.connect], ['상황에 맞춰 보면', item.scenario], [essay ? '이런 분께' : '', essay ? item.who : '']]
+    .map(([name, value]) => section(name, value)).filter(Boolean);
+  if (extra.length) { const more = el('details', 'more'); more.append(el('summary', '', '더 읽기'), ...extra); content.append(more); }
+  const original = externalLink(essay && item.lang !== 'ko' ? '원문 읽기 (영어)' : '원문 읽기', item.url, 'primary-button'); if (original) content.append(original);
   if (Array.isArray(item.sources)) {
-    const links = item.sources.map((source) => source && externalLink(textValue(source.name) || '출처 보기 ↗', source.url)).filter(Boolean);
+    const links = item.sources.map((source) => source && safeURL(source.url) !== safeURL(item.url) && externalLink(textValue(source.name) || '출처 보기', source.url)).filter(Boolean);
     if (links.length) {
-      const block = el('section', 'detail-section'); block.append(el('h2', '', '출처 링크')); const list = el('ul', 'sources-list');
+      const block = el('section', 'detail-section'); block.append(el('h2', '', '출처')); const list = el('ul', 'sources-list');
       links.forEach((link) => { const li = el('li'); li.append(link); list.append(li); }); block.append(list); content.append(block);
     }
   }

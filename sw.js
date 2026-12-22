@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'money-master-v11';
-const SHELL = ['./', './index.html', './app.js', './style.css', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'money-master-v12';
+const SHELL = ['./', './index.html', './app.js', './style.css', './fonts/pretendard.woff2', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
