@@ -3105,3 +3105,30 @@
 2026-12-25 06:47:06 연결고리 gemini-3.7-flash 실패: HTTP 429
 2026-12-25 06:47:10 연결고리 3개
 2026-12-25 06:47:10 43개 추가, 총 600개
+2026-12-25 22:44:17 서버 실행 시작 모델=gemini-flash-latest
+2026-12-25 22:46:39 새 후보 뉴스 11건·에세이 88건, 묶음 5개
+2026-12-25 22:46:42 chunk 0 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 22:51:42 chunk 0 gemini-3.7-flash 실패: TimeoutError('The read operation timed out')
+2026-12-25 22:57:06 chunk 0 성공 모델=gemini-3.7-flash 4개
+2026-12-25 22:57:18 chunk 1 gemini-flash-latest 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:57:28 chunk 1 gemini-flash-latest 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:57:38 chunk 1 gemini-3.7-flash 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:57:48 chunk 1 gemini-3.7-flash 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:57:58 chunk 1 gemini-flash-lite-latest 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:58:19 chunk 1 gemini-flash-lite-latest 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:58:29 chunk 1 gemini-3.5-flash 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:58:40 chunk 1 gemini-3.5-flash 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:58:51 chunk 2 gemini-flash-latest 실패: URLError(gaierror(11001, 'getaddrinfo failed'))
+2026-12-25 22:59:29 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 22:59:33 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 23:00:00 chunk 2 성공 모델=gemini-flash-lite-latest 9개
+2026-12-25 23:00:11 chunk 3 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 23:00:13 chunk 3 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 23:00:40 chunk 3 gemini-flash-lite-latest 실패: JSONDecodeError('Expecting property name enclosed in double quotes: line 280 column 5 (char 11622)')
+2026-12-25 23:01:16 chunk 3 성공 모델=gemini-flash-lite-latest 9개
+2026-12-25 23:01:34 chunk 4 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 23:05:15 chunk 4 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 23:05:46 chunk 4 성공 모델=gemini-flash-lite-latest 9개
+2026-12-25 23:06:32 연결고리 gemini-flash-latest 실패: HTTP 503
+2026-12-25 23:11:44 연결고리 3개
+2026-12-25 23:11:45 31개 추가, 총 600개
