@@ -3132,3 +3132,21 @@
 2026-12-25 23:06:32 연결고리 gemini-flash-latest 실패: HTTP 503
 2026-12-25 23:11:44 연결고리 3개
 2026-12-25 23:11:45 31개 추가, 총 600개
+2026-12-25 20:41:38 서버 실행 시작 모델=gemini-flash-latest
+2026-12-25 20:42:35 새 후보 뉴스 8건·에세이 95건, 묶음 5개
+2026-12-25 20:42:45 chunk 0 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:44:03 chunk 0 성공 모델=gemini-3.7-flash 5개
+2026-12-25 20:46:39 chunk 1 성공 모델=gemini-flash-latest 9개
+2026-12-25 20:46:41 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:46:43 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:47:13 chunk 2 성공 모델=gemini-flash-lite-latest 9개
+2026-12-25 20:47:17 chunk 3 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:47:19 chunk 3 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:47:19 chunk 3 gemini-flash-lite-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-25 20:49:44 chunk 3 성공 모델=gemini-3.5-flash 9개
+2026-12-25 20:51:55 chunk 4 성공 모델=gemini-flash-latest 9개
+2026-12-25 20:51:58 연결고리 gemini-flash-latest 실패: HTTP 503
+2026-12-25 20:52:38 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-25 20:53:27 연결고리 gemini-3.7-flash 실패: HTTP 503
+2026-12-25 20:55:52 연결고리 3개
+2026-12-25 20:55:52 41개 추가, 총 600개
