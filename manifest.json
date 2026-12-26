@@ -2,13 +2,13 @@
   "id": "./",
   "name": "돈의 달인",
   "short_name": "돈의 달인",
-  "description": "제도와 구조로 배우는 돈의 인사이트",
+  "description": "절세, 제도, 투자 뉴스와 에세이를 우리말로 정리합니다",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4ef",
-  "theme_color": "#155e52",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./icon-192.png",

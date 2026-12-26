@@ -74,7 +74,6 @@ function dividerLabel(value) {
   const day = `${date.getMonth() + 1}월 ${date.getDate()}일`, week = date.toLocaleDateString('ko-KR', { weekday: 'long' });
   return label === '오늘' || label === '어제' ? `${label}, ${day} ${week}` : `${label} ${week}`;
 }
-function starIcon() { return $('saved-toggle').querySelector('.star').cloneNode(true); }
 function syncSaved() {
   $('saved-badge').textContent = String(saved.size);
   $('saved-badge').hidden = saved.size === 0;
@@ -82,12 +81,12 @@ function syncSaved() {
   $('saved-toggle').setAttribute('aria-label', `저장 ${saved.size}개, ${savedOnly ? '전체 기사 보기' : '저장한 기사만 보기'}`);
   document.querySelectorAll('[data-save]').forEach((button) => {
     const active = saved.has(button.dataset.save);
-    button.setAttribute('aria-pressed', String(active));
+    button.setAttribute('aria-pressed', String(active)); button.textContent = active ? '저장됨' : '저장';
     button.setAttribute('aria-label', `${active ? '저장 해제' : '기사 저장'}: ${button.dataset.title}`);
   });
   if (currentItem) {
     const active = saved.has(currentItem.id);
-    $('detail-save').setAttribute('aria-pressed', String(active));
+    $('detail-save').setAttribute('aria-pressed', String(active)); $('detail-save').textContent = active ? '저장됨' : '저장';
     $('detail-save').setAttribute('aria-label', active ? '기사 저장 해제' : '기사 저장');
   }
 }
@@ -98,33 +97,43 @@ function toggleSave(item) {
   if (savedOnly) renderFeed();
   syncSaved();
 }
-function makeRow(item) {
-  const essay = item.category === 'essay';
+// kind: 'lead' 머리기사(큰 사진·한 줄 설명), 'half' 두 칸 기사(글만), '' 보통 줄
+function makeRow(item, kind = '') {
   const title = displayTitle(item);
-  const imageURL = safeURL(item.image);
-  const row = el('article', `feed-row${imageURL ? ' has-image' : ''}`);
+  const imageURL = kind === 'half' ? null : safeURL(item.image);
+  const row = el('article', `feed-row ${kind}${imageURL ? ' has-image' : ''}`);
   const open = el('button', 'article-open'); open.type = 'button';
   open.setAttribute('aria-label', `${title}, 상세 보기`);
   open.append(el('h3', 'article-title', title));
-  if (textValue(item.oneliner)) open.append(el('span', 'article-oneliner', textValue(item.oneliner)));
+  if (kind === 'lead' && textValue(item.oneliner)) open.append(el('span', 'article-oneliner', textValue(item.oneliner)));
   open.addEventListener('click', () => openDetail(item, open));
   row.append(open);
   if (imageURL) {
     const thumbButton = el('button', 'thumbnail-button'); thumbButton.type = 'button';
     thumbButton.setAttribute('aria-label', `${title}, 상세 보기`);
-    const img = el('img', 'thumbnail'); img.src = imageURL; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    const img = el('img', 'thumbnail'); img.alt = ''; img.loading = kind ? 'eager' : 'lazy'; img.referrerPolicy = 'no-referrer';
     img.addEventListener('error', () => { thumbButton.remove(); row.classList.remove('has-image'); }, { once: true });
+    // 작은 사진을 머리기사 폭으로 늘리면 흐려지므로 보통 줄처럼 옆에 둔다.
+    if (kind) img.addEventListener('load', () => row.classList.toggle('small-image', img.naturalWidth < 480), { once: true });
+    // 빙 뉴스 사진 주소는 320px로 잘려 있어 머리기사만 자르지 않은 원본(700px 안팎)을 받는다.
+    img.src = kind && /^https:\/\/www\.bing\.com\/th\?/.test(imageURL) ? imageURL.replace(/&w=.*$/, '&w=960&c=0') : imageURL;
     thumbButton.append(img); thumbButton.addEventListener('click', () => openDetail(item, thumbButton)); row.append(thumbButton);
   }
   const foot = el('div', 'row-foot');
-  const star = el('button', 'save-button'); star.type = 'button'; star.dataset.save = item.id; star.dataset.title = title; star.append(starIcon());
-  star.addEventListener('click', () => toggleSave(item));
-  foot.append(el('span', 'article-meta', [essay ? essayByline(item) : sourceName(item), category === 'all' ? categoryName(item) : ''].filter(Boolean).join(' · ')), star);
+  const save = el('button', 'save-button', '저장'); save.type = 'button'; save.dataset.save = item.id; save.dataset.title = title;
+  save.addEventListener('click', () => toggleSave(item));
+  const source = item.category === 'essay' && kind !== 'half' ? essayByline(item) : sourceName(item);
+  foot.append(el('span', 'article-meta', [source, category === 'all' && kind !== 'half' ? categoryName(item) : '', kind ? dateLabel(item.date) : ''].filter(Boolean).join(' · ')), save);
   row.append(foot);
   row.addEventListener('click', (event) => {
     if (!event.target.closest('button')) openDetail(item, open);
   });
   return row;
+}
+// 머리기사: 최근 기사 가운데 사진 있는 절세·정책 글, 없으면 사진 있는 글, 그것도 없으면 맨 앞 글
+function pickLead(list) {
+  const recent = list.slice(0, 16);
+  return recent.find((item) => ['tax', 'policy'].includes(item.category) && safeURL(item.image)) || recent.find((item) => safeURL(item.image)) || list[0];
 }
 function makeThreads() {
   const box = el('section', 'threads');
@@ -155,15 +164,22 @@ function renderFeed() {
   $('count').textContent = `${visible.length}개`;
   $('feed-summary').hidden = !savedOnly && !query;
   const fragment = document.createDocumentFragment();
-  if (category === 'all' && !query && !savedOnly && threads.length) fragment.append(makeThreads());
-  let lastDate = null;
-  visible.forEach((item) => {
+  let lastDate = null, rows = visible;
+  if (!query && !savedOnly && visible.length > 2) {
+    const lead = pickLead(visible); rows = visible.filter((item) => item !== lead);
+    const pair = el('div', 'pair'); pair.append(...rows.slice(0, 2).map((item) => makeRow(item, 'half')));
+    fragment.append(makeRow(lead, 'lead'), pair); lastDate = rows[1].date; rows = rows.slice(2);
+  }
+  const showThreads = category === 'all' && !query && !savedOnly && threads.length;
+  if (showThreads && rows.length < 3) fragment.append(makeThreads());
+  rows.forEach((item, index) => {
+    if (showThreads && index === 3) fragment.append(makeThreads());
     if (item.date !== lastDate) { fragment.append(el('h2', 'date-divider', dividerLabel(item.date))); lastDate = item.date; }
     fragment.append(makeRow(item));
   });
   if (!visible.length) {
     const empty = el('div', 'empty');
-    empty.append(el('p', '', savedOnly ? '저장한 기사가 없습니다.' : '표시할 기사가 없습니다.'), el('p', '', savedOnly ? '기사 아래 별표를 누르면 여기에 모입니다.' : '검색어나 카테고리를 바꿔보세요.'));
+    empty.append(el('p', '', savedOnly ? '저장한 기사가 없습니다.' : '표시할 기사가 없습니다.'), el('p', '', savedOnly ? '기사 아래 저장을 누르면 여기에 모입니다.' : '검색어나 카테고리를 바꿔보세요.'));
     if (category !== 'all' || query || savedOnly) {
       const reset = el('button', '', '전체 기사 보기'); reset.type = 'button';
       reset.addEventListener('click', () => { category = 'all'; authorFilter = ''; savedOnly = false; $('query').value = ''; syncChips(); renderFeed(); }); empty.append(reset);
@@ -389,6 +405,7 @@ async function loadData() {
   $('status').textContent = offline ? '오프라인 · 마지막으로 저장된 기사를 보여드립니다.' : '';
   $('status').hidden = !offline; renderFeed();
 }
+$('today').textContent = new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
 syncSaved(); syncInstall(); loadData();
 if ('serviceWorker' in navigator && ['https:', 'http:'].includes(location.protocol)) {
   const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
