@@ -3218,3 +3218,27 @@
 2026-12-26 16:56:02 연결고리 gemini-3.7-flash 실패: HTTP 429
 2026-12-26 16:56:07 연결고리 3개
 2026-12-26 16:56:07 43개 추가, 총 600개
+2026-12-27 00:13:19 서버 실행 시작 모델=gemini-flash-latest
+2026-12-27 00:15:12 새 후보 뉴스 8건·에세이 89건, 묶음 5개
+2026-12-27 01:04:21 chunk 0 gemini-flash-latest 실패: TimeoutError('The read operation timed out')
+2026-12-27 01:08:49 chunk 0 성공 모델=gemini-flash-latest 5개
+2026-12-27 01:09:00 chunk 1 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:09:11 chunk 1 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:09:22 chunk 1 성공 모델=gemini-flash-lite-latest 5개
+2026-12-27 01:09:36 chunk 2 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:09:39 chunk 2 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:10:00 chunk 2 성공 모델=gemini-flash-lite-latest 9개
+2026-12-27 01:10:02 chunk 3 gemini-flash-latest HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:10:02 chunk 3 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-27 01:10:28 chunk 3 gemini-3.7-flash HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-27 01:11:21 chunk 3 성공 모델=gemini-flash-lite-latest 9개
+2026-12-27 01:11:21 chunk 4 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-27 01:11:47 chunk 4 gemini-flash-latest HTTP 429: {   "error": {     "code": 429,     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To m
+2026-12-27 01:12:17 chunk 4 gemini-3.7-flash HTTP 503: {   "error": {     "code": 503,     "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",     "status": "UNAVAILABLE"   } } 
+2026-12-27 01:12:45 chunk 4 성공 모델=gemini-flash-lite-latest 9개
+2026-12-27 01:12:46 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-27 01:13:26 연결고리 gemini-flash-latest 실패: HTTP 429
+2026-12-27 01:13:27 연결고리 gemini-3.7-flash 실패: HTTP 429
+2026-12-27 01:14:07 연결고리 gemini-3.7-flash 실패: HTTP 429
+2026-12-27 01:14:12 연결고리 3개
+2026-12-27 01:14:12 37개 추가, 총 600개
