@@ -63,7 +63,9 @@ def api_pick(n, chunk):
                 if e.code == 503: break  # 모델이 바쁨 → 재시도 없이 다음 모델
                 time.sleep(25)
             except Exception as e:
-                du.log(f"chunk {n} {model} 실패: {repr(e)[:150]}"); time.sleep(10)
+                du.log(f"chunk {n} {model} 실패: {repr(e)[:150]}")
+                if "timed out" in repr(e): break  # 5분을 기다렸으니 같은 모델을 또 부르지 않는다
+                time.sleep(10)
     return []
 
 def api_synth(prompt, valid=None):
