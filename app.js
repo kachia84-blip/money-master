@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const CATEGORIES = { all: '전체', essay: '에세이', tax: '절세', policy: '정책', asset: '새자산', mindset: '원리' };
 const STORAGE_KEY = 'money-master-saved';
 const DATA_URL = new URL('./data/insights.json', location.href).href;
-const CACHE_NAME = 'money-master-v14';   // sw.js의 CACHE와 같은 이름(다르면 기사 자료가 두 벌 저장된다)
+const CACHE_NAME = 'money-master-v15';   // sw.js의 CACHE와 같은 이름(다르면 기사 자료가 두 벌 저장된다)
 const DISCLAIMER = '교육·정보 목적이며 투자·세무 자문이 아닙니다. 세법은 수시로 바뀌니 시행 전 국세청·전문가로 확인하세요.';
 let threads = [], items = [], category = 'all', savedOnly = false, currentItem = null, installPrompt = null;
 let saved = new Set(), triggerElement = null, touchStart = null;
@@ -98,6 +98,12 @@ function toggleSave(item) {
   syncSaved();
 }
 // kind: 'lead' 머리기사(큰 사진·한 줄 설명), 'half' 두 칸 기사(글만), '' 보통 줄
+/* 목록의 작은 그림(84px)은 원본 대신 작은 판을 받는다(네이버 블로그·서브스택만 주소로 크기를 고를 수 있음) */
+function smallImage(url) {
+  if (/^https:\/\/blogthumb\.pstatic\.net\//.test(url)) return url.replace(/\?type=s3$/, '?type=s2');
+  if (/^https:\/\/substackcdn\.com\/image\/fetch\//.test(url)) return url.replace(/([,/])w_\d+/, '$1w_320');
+  return url;
+}
 function makeRow(item, kind = '') {
   const title = displayTitle(item);
   const imageURL = kind === 'half' ? null : safeURL(item.image);
@@ -116,7 +122,7 @@ function makeRow(item, kind = '') {
     // 작은 사진을 머리기사 폭으로 늘리면 흐려지므로 보통 줄처럼 옆에 둔다.
     if (kind) img.addEventListener('load', () => row.classList.toggle('small-image', img.naturalWidth < 480), { once: true });
     // 빙 뉴스 사진 주소는 320px로 잘려 있어 머리기사만 자르지 않은 원본(700px 안팎)을 받는다.
-    img.src = kind && /^https:\/\/www\.bing\.com\/th\?/.test(imageURL) ? imageURL.replace(/&w=.*$/, '&w=960&c=0') : imageURL;
+    img.src = kind && /^https:\/\/www\.bing\.com\/th\?/.test(imageURL) ? imageURL.replace(/&w=.*$/, '&w=960&c=0') : kind ? imageURL : smallImage(imageURL);
     thumbButton.append(img); thumbButton.addEventListener('click', () => openDetail(item, thumbButton)); row.append(thumbButton);
   }
   const foot = el('div', 'row-foot');
