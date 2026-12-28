@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const CATEGORIES = { all: '전체', essay: '에세이', tax: '절세', policy: '정책', asset: '새자산', mindset: '원리' };
 const STORAGE_KEY = 'money-master-saved';
 const DATA_URL = new URL('./data/insights.json', location.href).href;
-const CACHE_NAME = 'money-master-v6';
+const CACHE_NAME = 'money-master-v14';   // sw.js의 CACHE와 같은 이름(다르면 기사 자료가 두 벌 저장된다)
 const DISCLAIMER = '교육·정보 목적이며 투자·세무 자문이 아닙니다. 세법은 수시로 바뀌니 시행 전 국세청·전문가로 확인하세요.';
 let threads = [], items = [], category = 'all', savedOnly = false, currentItem = null, installPrompt = null;
 let saved = new Set(), triggerElement = null, touchStart = null;
@@ -153,7 +153,28 @@ function makeThreads() {
   });
   return box;
 }
+// 600개를 한꺼번에 그리면 느려서 40개씩, 목록 끝이 가까워지면 이어 그린다.
+const PAGE = 40;
+let moreObserver = null;
+function appendRows(rows, start, lastDate, showThreads) {
+  const fragment = document.createDocumentFragment(), end = Math.min(rows.length, start + PAGE);
+  for (let index = start; index < end; index += 1) {
+    const item = rows[index];
+    if (showThreads && index === 3) fragment.append(makeThreads());
+    if (item.date !== lastDate) { fragment.append(el('h2', 'date-divider', dividerLabel(item.date))); lastDate = item.date; }
+    fragment.append(makeRow(item));
+  }
+  $('feed').append(fragment); syncSaved();
+  if (end >= rows.length) return;
+  const mark = el('div', 'feed-more'); mark.setAttribute('aria-hidden', 'true'); mark.style.height = '1px'; $('feed').append(mark);
+  moreObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    moreObserver.disconnect(); mark.remove(); appendRows(rows, end, lastDate, showThreads);
+  }, { rootMargin: '1500px' });
+  moreObserver.observe(mark);
+}
 function renderFeed() {
+  moreObserver?.disconnect();
   syncAuthorChips();
   const query = $('query').value.trim().toLocaleLowerCase('ko');
   const visible = items.filter((item) => item.category !== 'world' && (category === 'all' || category === item.category)
@@ -172,11 +193,6 @@ function renderFeed() {
   }
   const showThreads = category === 'all' && !query && !savedOnly && threads.length;
   if (showThreads && rows.length < 3) fragment.append(makeThreads());
-  rows.forEach((item, index) => {
-    if (showThreads && index === 3) fragment.append(makeThreads());
-    if (item.date !== lastDate) { fragment.append(el('h2', 'date-divider', dividerLabel(item.date))); lastDate = item.date; }
-    fragment.append(makeRow(item));
-  });
   if (!visible.length) {
     const empty = el('div', 'empty');
     empty.append(el('p', '', savedOnly ? '저장한 기사가 없습니다.' : '표시할 기사가 없습니다.'), el('p', '', savedOnly ? '기사 아래 저장을 누르면 여기에 모입니다.' : '검색어나 카테고리를 바꿔보세요.'));
@@ -186,7 +202,7 @@ function renderFeed() {
     }
     fragment.append(empty);
   }
-  $('feed').replaceChildren(fragment); syncSaved();
+  $('feed').replaceChildren(fragment); appendRows(rows, 0, lastDate, showThreads);
 }
 function syncChips() {
   document.querySelectorAll('[data-category]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
